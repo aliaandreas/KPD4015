@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+	<meta charset="UTF-8">
+	<title>Sistem Bayaran Parking</title>
+
+	<style>
+		/* Reka bentuk asas halaman */
+		body {
+			font-family: Arial, sans-serif;
+			margin: 40px;
+		}
+		h2 {
+			color: darkblue;
+		}
+		input {
+			margin: 5px 0;
+		}
+	</style>
+</head>
+
+
+<>
+	<h2>Sistem Bayaran Parking<h2>
+	<form id="parkingForm">
+		Masukkan jumlah jam anda parking:
+		<input type="number" id="jam" required> 
+		<input type="submit" value="Kira Bayaran">
+	</form>
+	<h3 id="output"></h3>
+
+	<script>
+		document.GetElementById("parking.Form").addEventListener("submit", function(event) {
+
+			event.preventDefault()
+
+			let jam = parseFloat(document.getElementById("").value); 
+
+			let kadar = 2.00; // kadar bayaran = RM2 sejam
+			let jumlahBayaran = jam * kadar; // kira jumlah asas tanpa diskaun
+
+			let diskaun = 0
+			if (jam > 5) {
+				diskaun = jumlahBayaran * 0.10; // 10% diskaun
+				jumlahBayaran = jumlahBayaran - diskaun; // tolak diskaun
+			}
+
+			let mesej = ""
+			if (jam <= 0) {
+				mesej = "Sila masukkan jam yang sah."
+			} else if (jam > 5) {
+				mesej = "Anda layak mendapat diskaun 10%! Jumlah bayaran ialah RM" + jumlahBayaran.toFixed(2);
+			} else {
+				mesej = "Jumlah bayaran parking ialah RM" + jumlahBayaran.toFixed(2);
+			}
+			document.getElementById("output")textContent = mesej
+		)
+	</script>
+</body>
+</html>
